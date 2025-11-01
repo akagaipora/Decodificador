@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ferramenta de Codificação Segura</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Codificador AES-256</h1>
+        <p>Proteja suas mensagens e arquivos com criptografia de nível militar.</p>
+
+        <div class="tabs">
+            <button class="tab-button active" onclick="showTab('encode', event)">Codificar</button>
+            <button class="tab-button" onclick="showTab('decode', event)">Decodificar</button>
+        </div>
+
+        <!-- Aba de Codificação -->
+        <div id="encode" class="tab-content active">
+            <h2>O que você quer codificar?</h2>
+            <div class="radio-group">
+                <input type="radio" id="type-text" name="encode-type" value="text" checked>
+                <label for="type-text">Texto</label>
+                <input type="radio" id="type-file" name="encode-type" value="file">
+                <label for="type-file">Arquivo (Imagem, etc.)</label>
+            </div>
+
+            <div id="text-input-area">
+                <textarea id="text-to-encode" placeholder="Digite ou cole seu texto aqui..."></textarea>
+            </div>
+            <div id="file-input-area" style="display: none;">
+                <input type="file" id="file-to-encode">
+                <p id="file-name-display"></p>
+            </div>
+
+            <input type="password" id="encode-password" placeholder="Digite a senha secreta">
+            <button id="encode-button" class="action-button">Codificar</button>
+            
+            <!-- Nova área para resultado de codificação de texto -->
+            <div id="encoded-text-area" style="display:none;">
+                <h3>Texto Codificado:</h3>
+                <textarea id="encoded-text-output" readonly></textarea>
+                <div class="button-group">
+                    <button id="copy-encoded-button" class="action-button small-button">Copiar</button>
+                    <button id="whatsapp-encoded-button" class="action-button small-button whatsapp-button">WhatsApp</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Aba de Decodificação -->
+        <div id="decode" class="tab-content">
+            <h2>O que você quer decodificar?</h2>
+            <div class="radio-group">
+                <input type="radio" id="decode-type-text" name="decode-type" value="text" checked>
+                <label for="decode-type-text">Texto (Copia e Cola)</label>
+                <input type="radio" id="decode-type-file" name="decode-type" value="file">
+                <label for="decode-type-file">Arquivo (Upload)</label>
+            </div>
+
+            <div id="text-decode-input-area">
+                <textarea id="text-to-decode-input" placeholder="Cole o texto codificado aqui..."></textarea>
+            </div>
+            
+            <div id="file-decode-input-area" style="display: none;">
+                <input type="file" id="file-to-decode">
+                <p id="decode-file-name-display"></p>
+            </div>
+
+            <input type="password" id="decode-password" placeholder="Digite a senha secreta">
+            <button id="decode-button" class="action-button">Decodificar</button>
+
+            <!-- Área para exibir texto decodificado e botão de copiar -->
+            <div id="decoded-text-area" style="display:none;">
+                <h3>Texto Decodificado:</h3>
+                <textarea id="decoded-text-output" readonly></textarea>
+                <div class="button-group">
+                    <button id="copy-decoded-button" class="action-button small-button">Copiar</button>
+                    <button id="whatsapp-decoded-button" class="action-button small-button whatsapp-button">WhatsApp</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="status-message"></div>
+    </div>
+
+    <!-- Importa a biblioteca de criptografia de um CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
+    <!-- Importa nosso script principal -->
+    <script src="script.js"></script>
+
+</body>
+</html>
